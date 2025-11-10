@@ -1,46 +1,66 @@
 import streamlit as st
-import time
+import subprocess
+import sys
+import os
 
+# ----------------------------------------------------
+# Title and Description
+# ----------------------------------------------------
 st.set_page_config(page_title="Aircraft Game", page_icon="✈️", layout="centered")
 
-st.title("✈️ Aircraft Game")
-st.subheader("A 2D Python Aircraft Shooting Game")
-
 st.markdown("""
-Welcome to the **Aircraft Game**, a fun and interactive 2D shooter game built using **Python** and **Pygame**!  
-Control your aircraft, dodge enemy bullets, and take down enemy planes to score points.
+    <h1 style='text-align:center; color:#00BFFF;'>✈️ Aircraft Game</h1>
+    <h3 style='text-align:center; color:white;'>Developed in Python</h3>
+""", unsafe_allow_html=True)
 
----
-
+st.write("Welcome to the Aircraft Game project! 🚀")
+st.write("""
+This game was built using **Python** and **Pygame**, where you can control an aircraft and avoid obstacles.
+You can view and run the game locally on your system, or explore the project code below.
 """)
 
-st.header("🎮 Gameplay Preview")
-st.image("screenshot.png", caption="Aircraft Game Screenshot", use_container_width=True)
-
-st.info("👉 Upload a gameplay screenshot named 'screenshot.png' for a better preview!")
-
-st.header("🕹️ Play Simulation")
-
-if "score" not in st.session_state:
-    st.session_state.score = 0
-if "playing" not in st.session_state:
-    st.session_state.playing = False
-
-if st.button("🚀 Start Game"):
-    st.session_state.playing = True
-    st.session_state.score = 0
-    st.success("Game started! Use your aircraft to dodge enemies.")
-    with st.spinner("Flying..."):
-        for i in range(5):
-            time.sleep(1)
-            st.session_state.score += 10
-        st.balloons()
-    st.success(f"🎯 You finished with a score of {st.session_state.score}!")
-
-st.header("📥 How to Play Locally")
-
+# ----------------------------------------------------
+# Project Overview
+# ----------------------------------------------------
+st.header("🎮 How It Works")
 st.markdown("""
-1. Clone or download the game:
-   ```bash
-   git clone https://github.com/Sharadha2662/Aircraft-Game.git
-   cd Aircraft-Game
+- The game is built using the **Pygame** library.
+- You can move the aircraft left or right.
+- Avoid obstacles to survive longer.
+- Score increases with your flight time!
+""")
+
+# ----------------------------------------------------
+# Button to Run Game Locally
+# ----------------------------------------------------
+st.header("▶️ Run the Game (Locally)")
+st.markdown("""
+If you're running this project on your computer, click the button below to launch the game window.
+(Note: This won't work on Streamlit Cloud because pygame needs a local display.)
+""")
+
+if st.button("Run Aircraft Game Locally"):
+    try:
+        python = sys.executable
+        game_path = os.path.join(os.getcwd(), "main.py")
+        subprocess.Popen([python, game_path])
+        st.success("Game launched successfully! Check your system window to play.")
+    except Exception as e:
+        st.error(f"Error launching the game: {e}")
+
+# ----------------------------------------------------
+# GitHub Link
+# ----------------------------------------------------
+st.header("🌐 Project Repository")
+st.markdown("""
+You can view the full project code and resources here:  
+👉 [GitHub: Sharadha2662/Aircraft-Game](https://github.com/Sharadha2662/Aircraft-Game)
+""")
+
+# ----------------------------------------------------
+# Footer
+# ----------------------------------------------------
+st.markdown("""
+---
+<h4 style='text-align:center; color:gray;'>Developed with ❤️ by Sharadha</h4>
+""", unsafe_allow_html=True)
